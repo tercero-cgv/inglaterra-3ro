@@ -514,11 +514,11 @@ var DATA={
   act07:{type:"order",instr:"Haz clic en las sílabas en el orden correcto para formar cada palabra.",words:[
     {syls:["bi","ci","cle","ta"],ans:"bicicleta",tipo:"polisílaba"},
     {syls:["ca","sa"],ans:"casa",tipo:"bisílaba"},
-    {syls:["sol"],ans:"sol",tipo:"monosílaba"},
+    {syls:["cas","ti","llo"],ans:"castillo",tipo:"trisílaba"},
     {syls:["ma","ri","po","sa"],ans:"mariposa",tipo:"polisílaba"},
     {syls:["a","vión"],ans:"avión",tipo:"bisílaba"},
     {syls:["te","lé","fo","no"],ans:"teléfono",tipo:"polisílaba"},
-    {syls:["In","gla","te","rra"],ans:"Inglaterra",tipo:"polisílaba"},
+    {syls:["in","gla","te","rra"],ans:"Inglaterra",tipo:"polisílaba"},
     {syls:["po","e","ma"],ans:"poema",tipo:"trisílaba"}
   ]},
   act08:{type:"fill",instr:"Completa los espacios. 💡 Diptongo = vocal abierta (a, e, o) + vocal cerrada (i, u) en la MISMA sílaba.",qs:[
@@ -1047,7 +1047,7 @@ function checkFill(){
 // -- EMPAREJAR --
 function rMatch(d,body){
   var left=d.pairs.map(function(p){return p[0];});
-  var right=d.pairs.map(function(p){return p[1];}).sort(function(){return Math.random()-.5;});
+  var right=mezclar(d.pairs.map(function(p){return p[1];}));
   _M={pairs:d.pairs,left:left,right:right,selL:null,matched:new Set(),total:d.pairs.length};
   curAn=0;
   body.innerHTML='<div class="instr">'+d.instr+'</div>'+
@@ -1098,7 +1098,7 @@ function mSelR(i){
 
 // -- CLASIFICAR --
 function rClassify(d,body){
-  var items=d.items.slice().sort(function(){return Math.random()-.5;});
+  var items=mezclar(d.items);
   _C={d:d,items:items,ans:{}};curAn=0;
   body.innerHTML='<div class="instr">'+d.instr+'</div>'+
     '<div id="cl-list" style="margin-top:.9rem">'+
@@ -1214,7 +1214,7 @@ function wsClick(r,c){
 
 // -- DIAGRAMA DE VENN --
 function rVenn(d,body){
-  var items=d.items.slice().sort(function(){return Math.random()-.5;});
+  var items=mezclar(d.items);
   _V={items:items,ans:{}};curAn=0;
   body.innerHTML='<div class="instr">'+d.instr+'</div>'+
     '<div class="venn-bank" id="vb">'+
@@ -1258,12 +1258,22 @@ function checkVenn(){
 }
 
 // -- ORDENAR SÍLABAS --
+// Mezcla al azar (Fisher-Yates) y evita que quede en el orden original
+function mezclar(arr){
+  var a=arr.slice(),orig=JSON.stringify(arr),t=0;
+  do{
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}
+    t++;
+  }while(a.length>1&&JSON.stringify(a)===orig&&t<20);
+  return a;
+}
+
 function rOrder(d,body){_O={d:d,idx:0,sel:[]};rOrderWord(body);}
 
 function rOrderWord(body){
   if(!body)body=document.getElementById('act-body');
   var wd=_O.d.words[_O.idx];
-  var shuf=wd.syls.slice().sort(function(){return Math.random()-.5;});
+  var shuf=mezclar(wd.syls);
   _O.shuf=shuf;_O.sel=[];
   body.innerHTML='<div class="instr">'+_O.d.instr+'</div>'+
     '<div class="q-num">Palabra '+(_O.idx+1)+' de '+_O.d.words.length+'</div>'+
@@ -1386,7 +1396,7 @@ function rExamSection(d,body){
     setBtns('check');
   } else if(sec.type==='match'){
     var left=sec.pairs.map(function(p){return p[0];});
-    var right=sec.pairs.map(function(p){return p[1];}).sort(function(){return Math.random()-.5;});
+    var right=mezclar(sec.pairs.map(function(p){return p[1];}));
     _M={pairs:sec.pairs,left:left,right:right,selL:null,matched:new Set(),total:sec.pairs.length,isExamSec:true};
     html+='<div class="match-cols"><div>'+
       '<div style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:.4rem">Columna A</div>'+
