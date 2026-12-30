@@ -276,13 +276,15 @@ var FB=true;
     <button class="btn-s" onclick="logoutSt()">Salir</button>
   </div>
   <div class="dash-body">
-    <div class="prog-wrap"><span class="prog-lbl">Progreso de la unidad</span><div class="prog-outer"><div class="prog-inner" id="prog-bar" style="width:0%"></div></div><span class="prog-pct" id="prog-pct">0 / 19</span></div>
+    <div class="prog-wrap"><span class="prog-lbl">Progreso de la unidad</span><div class="prog-outer"><div class="prog-inner" id="prog-bar" style="width:0%"></div></div><span class="prog-pct" id="prog-pct">0 / 22</span></div>
     <div class="week-tabs">
       <button class="wtab on" onclick="filterW(0,this)">Todas</button>
       <button class="wtab" onclick="filterW(1,this)">Semana 1</button>
       <button class="wtab" onclick="filterW(2,this)">Semana 2</button>
       <button class="wtab" onclick="filterW(3,this)">Semana 3</button>
       <button class="wtab" onclick="filterW(4,this)">Semana 4</button>
+      <button class="wtab" onclick="filterW(5,this)">Semana 5</button>
+      <button class="wtab" onclick="filterW(6,this)">Semana 6</button>
     </div>
     <div id="act-grid-container"></div>
   </div>
@@ -410,25 +412,28 @@ var FB=true;
 // ACTIVIDADES
 // ============================================================
 var ACTS=[
-  {id:"act01",w:1,title:"Ficha de Inglaterra",type:"fill",icon:"🗺",day:"Lunes"},
-  {id:"act02",w:1,title:"Sopa de letras",type:"ws",icon:"🔍",day:"Martes"},
-  {id:"act03",w:1,title:"Diagrama de Venn",type:"venn",icon:"◯",day:"Miércoles"},
-  {id:"act04",w:1,title:"Verso y estrofa",type:"mc",icon:"📜",day:"Jueves"},
-  {id:"act05",w:1,title:"Emparejar rimas",type:"match",icon:"🎵",day:"Viernes"},
-  {id:"act06",w:2,title:"Literal vs. figurado",type:"mc",icon:"💭",day:"Lunes"},
+  {id:"act03",w:1,title:"Diagrama de Venn",type:"venn",icon:"◯",day:"Lunes"},
+  {id:"act01",w:1,title:"Ficha de Inglaterra",type:"fill",icon:"🗺",day:"Martes"},
+  {id:"act02",w:1,title:"Sopa de letras (reto extra)",type:"ws",icon:"🔍",day:"Martes"},
+  {id:"act04",w:1,title:"Verso y estrofa",type:"mc",icon:"📜",day:"Miércoles"},
+  {id:"act05",w:1,title:"Rima consonante y asonante",type:"classify",icon:"🎵",day:"Jueves"},
   {id:"act07",w:2,title:"Ordenar sílabas",type:"order",icon:"🔴",day:"Martes"},
-  {id:"act08",w:2,title:"Diptongos",type:"fill",icon:"🔗",day:"Miércoles"},
-  {id:"act09",w:2,title:"Triptongos",type:"match",icon:"🔗",day:"Jueves"},
-  {id:"act10",w:2,title:"Dipt / Tript / Hiato",type:"classify",icon:"📊",day:"Viernes"},
-  {id:"act11",w:3,title:"Sílaba tónica",type:"mc",icon:"🎯",day:"Lunes"},
-  {id:"act11b",w:3,title:"Dividir y marcar tónica",type:"sylDiv",icon:"✂️",day:"Martes"},
-  {id:"act12",w:3,title:"Vocabulario africano",type:"match",icon:"🌍",day:"Miércoles"},
-  {id:"act13",w:3,title:"Poesía negroide",type:"mc",icon:"🥁",day:"Jueves"},
-  {id:"act14",w:4,title:"Palabras agudas",type:"classify",icon:"📈",day:"Lunes"},
-  {id:"act15",w:4,title:"Palabras llanas",type:"classify",icon:"📉",day:"Martes"},
-  {id:"act16",w:4,title:"Palabras esdrújulas",type:"mc",icon:"⭐",day:"Miércoles"},
-  {id:"act17",w:4,title:"Repaso general",type:"mc",icon:"🔄",day:"Jueves"},
-  {id:"act18",w:4,title:"Examen final",type:"exam",icon:"📝",day:"Viernes",isExam:true}
+  {id:"prueba1",w:2,title:"Prueba corta 1: la poesía",type:"exam",icon:"📝",day:"Viernes",isExam:true},
+  {id:"act06",w:3,title:"Literal vs. figurado",type:"mc",icon:"💭",day:"Lunes"},
+  {id:"act12",w:4,title:"Vocabulario africano",type:"match",icon:"🌍",day:"Lunes"},
+  {id:"prueba2",w:4,title:"Prueba corta 2: mitad de la unidad",type:"exam",icon:"📝",day:"Viernes",isExam:true},
+  {id:"act10",w:5,title:"Dipt / Tript / Hiato",type:"classify",icon:"📊",day:"Lunes"},
+  {id:"act08",w:5,title:"Diptongos (práctica)",type:"fill",icon:"🔗",day:"Lunes"},
+  {id:"act09",w:5,title:"Triptongos (práctica)",type:"match",icon:"🔗",day:"Lunes"},
+  {id:"act11",w:5,title:"Sílaba tónica",type:"mc",icon:"🎯",day:"Martes"},
+  {id:"act11b",w:5,title:"Dividir y marcar tónica",type:"sylDiv",icon:"✂️",day:"Martes"},
+  {id:"act14",w:5,title:"Palabras agudas",type:"classify",icon:"📈",day:"Martes"},
+  {id:"act13",w:5,title:"Poesía afroantillana",type:"mc",icon:"🥁",day:"Miércoles"},
+  {id:"act15",w:5,title:"Palabras llanas",type:"classify",icon:"📉",day:"Miércoles"},
+  {id:"act16",w:5,title:"Palabras esdrújulas",type:"mc",icon:"⭐",day:"Jueves"},
+  {id:"act17",w:5,title:"Repaso general",type:"mc",icon:"🔄",day:"Jueves"},
+  {id:"prueba3",w:5,title:"Prueba corta 3: acentuación",type:"exam",icon:"📝",day:"Viernes",isExam:true},
+  {id:"act18",w:6,title:"Examen final",type:"exam",icon:"📝",day:"Jueves",isExam:true}
 ];
 
 var TLABEL={mc:"Selección múltiple",fill:"Completar espacios",match:"Emparejar",ws:"Sopa de letras",venn:"Diagrama de Venn",order:"Ordenar sílabas",classify:"Clasificar",sylDiv:"Dividir + tónica",exam:"Examen final"};
@@ -441,7 +446,7 @@ var EXPLAIN={
   act02:"<p>¡Tiempo de buscar palabras! Una <strong>sopa de letras</strong> tiene palabras escondidas horizontal o verticalmente en una cuadrícula de letras.</p><p><strong>¿Cómo jugar?</strong> Haz clic en la primera letra de la palabra y luego en la última. Si estás correcto, las letras se pondrán verdes.</p><div class='ejemplo'>Busca palabras como: BIGBEN, THAMES, LONDRES...</div>",
   act03:"<p>Un <strong>diagrama de Venn</strong> nos ayuda a comparar dos cosas. Tiene dos círculos que se cruzan:</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li>El lado <strong style='color:#ff8888'>izquierdo</strong> = solo Inglaterra</li><li>El <strong style='color:var(--gold)'>centro</strong> = lo que comparten ambos</li><li>El lado <strong style='color:#8ab4f8'>derecho</strong> = solo Puerto Rico</li></ul><p>Arrastra cada tarjeta al lugar correcto del diagrama.</p>",
   act04:"<p>Un <strong>poema</strong> tiene una estructura especial. Aprendemos dos conceptos importantes:</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li><strong>Verso</strong> — cada línea del poema</li><li><strong>Estrofa</strong> — un grupo de versos (como un párrafo)</li></ul><div class='ejemplo'>«La luna brilla en el cielo» ← esto es un verso<br>Un grupo de 4 versos juntos = una estrofa</div><p>Selecciona la respuesta correcta para cada pregunta.</p>",
-  act05:"<p>Dos palabras <strong>riman</strong> cuando terminan con el mismo sonido.</p><div class='ejemplo'>luna → cuna &nbsp;✓&nbsp; (ambas terminan en -una)</div><p>Selecciona una palabra de la columna A y luego su pareja que rima en la columna B. ¡Encuentra todos los pares!</p>",
+  act05:"<p>Dos palabras <strong>riman</strong> cuando suenan igual desde la última vocal acentuada.</p><p><strong>Rima consonante:</strong> suenan igual las vocales y las consonantes.</p><div class='ejemplo'>flor → amor (las dos terminan en -or)</div><p><strong>Rima asonante:</strong> solo suenan igual las vocales.</p><div class='ejemplo'>casa → playa (a-a, pero cambian s y y)</div><p>Clasifica cada par en la columna correcta.</p>",
   act06:"<p>Un verso puede tener significado <strong>literal</strong> (lo que dice es exactamente real) o <strong>figurado</strong> (usa imágenes o comparaciones para expresar algo).</p><div class='ejemplo'>Literal: «El Támesis mide 346 km.» → dato real<br>Figurado: «El viento aullaba como un lobo.» → comparación</div><p>Lee cada verso y decide si es literal o figurado.</p>",
   act07:"<p>Las <strong>sílabas</strong> son las partes en que dividimos una palabra al pronunciarla.</p><div class='ejemplo'>ma - ri - po - sa → 4 sílabas = polisílaba<br>ca - sa → 2 sílabas = bisílaba<br>sol → 1 sílaba = monosílaba</div><p>Haz clic en las sílabas en el orden correcto para formar cada palabra.</p>",
   act08:"<p>Un <strong>diptongo</strong> ocurre cuando una vocal abierta (a, e, o) y una vocal cerrada (i, u) aparecen en la <em>misma sílaba</em>.</p><div class='ejemplo'>vio-le-ta → «io» es diptongo (i + o)<br>ciu-dad → «iu» es diptongo (i + u)</div><p>Completa los espacios con la información correcta sobre los diptongos.</p>",
@@ -450,11 +455,14 @@ var EXPLAIN={
   act11:"<p>La <strong>sílaba tónica</strong> es la sílaba que se pronuncia con más fuerza en una palabra.</p><div class='ejemplo'>CA - sa → la tónica es <strong>CA</strong><br>ca - FÉ → la tónica es <strong>fé</strong><br>MÚ - si - ca → la tónica es <strong>mú</strong></div><p>En esta actividad verás cada palabra <strong>ya dividida en sílabas</strong>. Escribe la sílaba que suena más fuerte. Puedes escribirla con o sin tilde.</p>",
   act11b:"<p>En esta actividad practicarás <strong>dos destrezas a la vez</strong>: primero verás cómo se divide una palabra en sílabas, y luego identificarás cuál es la <strong>sílaba tónica</strong> (la que suena más fuerte).</p><div class='ejemplo'>par-la-men-to → la sílaba tónica es <strong>men</strong> (penúltima)</div><p>Para cada palabra: observa cómo está dividida y haz clic en la sílaba que crees que es la tónica.</p>",
   act12:"<p>La <strong>poesía afrocaribeña</strong> usa muchas palabras de origen africano que forman parte del español de Puerto Rico y el Caribe.</p><p>En esta actividad aprenderás el significado de palabras como:</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li><strong>bemba</strong> — labios</li><li><strong>ñame</strong> — tubérculo</li><li><strong>chévere</strong> — excelente</li></ul><p>Empareja cada palabra con su significado correcto.</p>",
-  act13:"<p>La <strong>poesía negroide o afrocaribeña</strong> celebra las raíces africanas del Caribe. El poeta <strong>Luis Palés Matos</strong> fue el más importante exponente de este movimiento en Puerto Rico.</p><p>Su poema más famoso, <em>«Danza Negra»</em>, imita el ritmo de los tambores africanos con palabras onomatopéyicas como <em>«calembé, calembé»</em>.</p><p>Lee los fragmentos con atención y responde las preguntas.</p>",
+  act13:"<p>La <strong>poesía afroantillana o afrocaribeña</strong> celebra las raíces africanas del Caribe. El poeta <strong>Luis Palés Matos</strong> fue el más importante exponente de este movimiento en Puerto Rico.</p><p>Su poema más famoso, <em>«Danza Negra»</em>, imita el ritmo de los tambores africanos con palabras onomatopéyicas como <em>«calembé, calembé»</em>.</p><p>Lee los fragmentos con atención y responde las preguntas.</p>",
   act14:"<p>Las <strong>palabras agudas</strong> tienen el acento (fuerza de voz) en la <em>última</em> sílaba.</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li>Llevan tilde si terminan en vocal, -n o -s: ca-<strong>FÉ</strong>, ca-<strong>MIÓN</strong></li><li>NO llevan tilde si terminan en otra consonante: a-<strong>MOR</strong>, re-<strong>LOJ</strong></li></ul><p>Clasifica cada palabra correctamente.</p>",
   act15:"<p>Las <strong>palabras llanas</strong> (o graves) tienen el acento en la <em>penúltima</em> sílaba.</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li>Llevan tilde si NO terminan en vocal, -n o -s: <strong>ÁR</strong>-bol, <strong>LÁ</strong>-piz</li><li>NO llevan tilde si terminan en vocal, -n o -s: <strong>CA</strong>-sa, <strong>LI</strong>-bro</li></ul><p>Clasifica cada palabra correctamente.</p>",
   act16:"<p>Las <strong>palabras esdrújulas</strong> tienen el acento en la <em>antepenúltima</em> sílaba (la tercera desde el final).</p><div class='ejemplo'><strong>MÚ</strong>-si-ca &nbsp;|&nbsp; <strong>TÉ</strong>-le-fo-no &nbsp;|&nbsp; <strong>SÍ</strong>-la-ba</div><p><strong>Regla de oro:</strong> Las palabras esdrújulas <em>SIEMPRE</em> llevan tilde, sin excepción.</p><p>Identifica las palabras esdrújulas en cada pregunta.</p>",
-  act17:"<p>¡Llegamos al <strong>Repaso General</strong>! Esta actividad cubre <em>todos</em> los temas de la unidad:</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li>Información sobre Inglaterra</li><li>Estructura del poema (verso/estrofa)</li><li>Lenguaje literal vs. figurado</li><li>Diptongos, triptongos e hiatos</li><li>Sílaba tónica y tipos de palabras</li><li>Poesía negroide / afrocaribeña</li></ul><p>¡Demuestra todo lo que aprendiste!</p>",
+  act17:"<p>¡Llegamos al <strong>Repaso General</strong>! Esta actividad cubre <em>todos</em> los temas de la unidad:</p><ul style='margin:.5rem 0 .5rem 1.25rem;line-height:1.8'><li>Información sobre Inglaterra</li><li>Estructura del poema (verso/estrofa)</li><li>Lenguaje literal vs. figurado</li><li>Diptongos, triptongos e hiatos</li><li>Sílaba tónica y tipos de palabras</li><li>Poesía afroantillana o afrocaribeña</li></ul><p>¡Demuestra todo lo que aprendiste!</p>",
+  prueba1:"<p><strong>Prueba corta 1: la poesía.</strong> Repasa el verso, la estrofa, la rima consonante y asonante, la aliteración, la onomatopeya, las imágenes sensoriales y la sílaba.</p><p>Lee cada pregunta con calma. Tienes un solo intento.</p>",
+  prueba2:"<p><strong>Prueba corta 2: mitad de la unidad.</strong> Repasa el lenguaje literal y figurado, la personificación, el símil, la metáfora, los homófonos, la causa y el efecto, el verbo y el adverbio.</p><p>Lee cada pregunta con calma. Tienes un solo intento.</p>",
+  prueba3:"<p><strong>Prueba corta 3: acentuación.</strong> Repasa el diptongo, el hiato y el triptongo, la sílaba tónica, las palabras agudas, llanas y esdrújulas, y el acento diacrítico.</p><p>Lee cada pregunta con calma. Tienes un solo intento.</p>",
   act18:"<p>¡Es hora del <strong>Examen Final</strong>! Este examen cubre todos los temas de la Unidad 3.4.</p><p>El examen tiene diferentes tipos de preguntas: selección múltiple, completar espacios y emparejar.</p><p><strong>Importante:</strong> Una vez que comiences y lo finalices, el examen se bloqueará automáticamente. Solo el Maestro Lozada puede permitir un reintento.</p><p>Tómate tu tiempo, lee cada pregunta cuidadosamente y da lo mejor de ti. ¡Tú puedes!</p>"
 };
 
@@ -486,10 +494,10 @@ var DATA={
     {q:"Un poema de tres estrofas de cuatro versos cada una tiene en total:",opts:["3 versos","4 versos","7 versos","12 versos"],a:3},
     {q:"¿Qué es la rima?",opts:["El título del poema","La repetición de sonidos al final de los versos","El número de sílabas","El nombre del poeta"],a:1}
   ]},
-  act05:{type:"match",instr:"Conecta cada palabra con la que rima.",pairs:[
-    ["luna","cuna"],["alma","calma"],["llano","mano"],
-    ["elegancia","fragancia"],["valiente","creciente"],["pan","tan"],
-    ["flor","amor"],["cielo","vuelo"]
+  act05:{type:"classify",instr:"¿Rima consonante o asonante? Clasifica cada par.",cats:["Rima consonante","Rima asonante"],items:[
+    {w:"llano – mano",c:0},{w:"mesa – tela",c:1},{w:"valiente – creciente",c:0},{w:"casa – playa",c:1},
+    {w:"flor – amor",c:0},{w:"noche – bosque",c:1},{w:"cielo – vuelo",c:0},{w:"luna – cuba",c:1},
+    {w:"elegancia – fragancia",c:0},{w:"sol – flor",c:1}
   ]},
   act06:{type:"mc",instr:"Lee cada verso y decide: ¿tiene significado literal o figurado?",qs:[
     {q:"'La nube dibujó un dragón en el cielo.'",opts:["Literal — las nubes hacen eso","Figurado — parecía un dragón","Los dos","Ninguno"],a:1},
@@ -554,12 +562,12 @@ var DATA={
     ["bembé","fiesta con música"],["fufú","masa de plátano"],
     ["marimba","instrumento de percusión"],["sandunga","gracia y elegancia"]
   ]},
-  act13:{type:"mc",instr:"Lee los fragmentos y responde las preguntas sobre poesía negroide. Estilo CRECE 2026.",qs:[
+  act13:{type:"mc",instr:"Lee los fragmentos y responde las preguntas sobre poesía afroantillana. Estilo CRECE 2026.",qs:[
     {ctx:"«Calabó y bambú. / Bambú y calabó. / El Gran Cocoroco dice: tu-cu-tú.»",q:"¿Qué recurso literario predomina en este fragmento?",opts:["Metáfora","Personificación","Onomatopeya y aliteración","Hipérbole"],a:2},
-    {ctx:"«Danza negra» fue escrita por Luis Palés Matos.",q:"¿Qué tipo de poesía representa «Danza Negra»?",opts:["Poesía romántica","Poesía épica","Poesía afrocaribeña o negroide","Poesía bucólica"],a:2},
+    {ctx:"«Danza negra» fue escrita por Luis Palés Matos.",q:"¿Qué tipo de poesía representa «Danza Negra»?",opts:["Poesía romántica","Poesía épica","Poesía afrocaribeña o afroantillana","Poesía bucólica"],a:2},
     {ctx:"«El negro baila con sus pies de ébano / al ritmo del tambor que lo llama.»",q:"¿Qué significa 'pies de ébano'?",opts:["Que tiene los pies fríos","Que sus pies son de color oscuro como la madera ébano","Que baila muy rápido","Que usa zapatos negros"],a:1},
     {ctx:"«Tamba, tamba, tamba, tamba, / tamba del negro que tumba...»",q:"¿Qué efecto crean las repeticiones en este verso?",opts:["Confusión","Tristeza","Ritmo musical como un tambor","Miedo"],a:2},
-    {ctx:"La poesía negroide celebra la herencia africana del Caribe.",q:"¿Cuál de los siguientes elementos es característico de la poesía negroide?",opts:["Vocabulario muy formal","Palabras de origen africano y ritmo percusivo","Descripciones de paisajes europeos","Sonetos clásicos"],a:1},
+    {ctx:"La poesía afroantillana celebra la herencia africana del Caribe.",q:"¿Cuál de los siguientes elementos es característico de la poesía afroantillana?",opts:["Vocabulario muy formal","Palabras de origen africano y ritmo percusivo","Descripciones de paisajes europeos","Sonetos clásicos"],a:1},
     {ctx:"«calembé, calembé, calembé»",q:"¿Cuál es la función literaria de palabras como 'calembé'?",opts:["Son errores del poeta","Imitan sonidos de tambores africanos (onomatopeya)","Son nombres de personas","No tienen función especial"],a:1}
   ]},
   act14:{type:"classify",instr:"Clasifica las palabras agudas.",cats:["Aguda CON tilde","Aguda SIN tilde","No es aguda"],items:[
@@ -594,6 +602,62 @@ var DATA={
     {q:"¿Cuál de estas palabras tiene triptongo?",opts:["piano","país","buey","poema"],a:2},
     {q:"'El Thames serpentea por Londres.' — ¿Qué figura retórica se usa?",opts:["Rima","Personificación","Hipérbole","Sílaba tónica"],a:1},
     {q:"Una palabra llana sin tilde termina en:",opts:["Cualquier consonante","Vocal, n o s","Solo consonante","No existen"],a:1}
+  ]},
+  prueba1:{type:"exam",instr:"Prueba corta 1 — La poesía",sections:[
+    {
+      title:"Selección múltiple",
+      type:"mc",
+      qs:[
+        {ctx:"",q:"¿Qué es un verso?",opts:["Un grupo de estrofas","Cada línea de un poema","El título del poema","La última palabra del poema"],a:1},
+        {ctx:"",q:"¿Qué es una estrofa?",opts:["Un grupo de versos","Una sola palabra","El nombre del poeta","Una letra"],a:0},
+        {ctx:"Bajo la luna de plata / camina un coquí cantor; / el río le da su canto / y el viento, su resplandor.",q:"¿Cuántos versos tiene esta estrofa?",opts:["2","3","4","5"],a:2},
+        {ctx:"",q:"¿Qué par tiene rima consonante?",opts:["mesa – tela","flor – amor","casa – playa","noche – bosque"],a:1},
+        {ctx:"",q:"¿Qué par tiene rima asonante?",opts:["luna – cuna","alma – calma","casa – playa","valiente – creciente"],a:2},
+        {ctx:"",q:"¿Qué oración tiene aliteración?",opts:["Mi perro duerme en la sala.","Rosa rueda rápido por el río.","Hoy hace calor en Loíza.","El tren llegó tarde."],a:1},
+        {ctx:"",q:"¿Qué palabra es una onomatopeya?",opts:["lluvia","¡tic, tac!","reloj","campana"],a:1},
+        {ctx:"«El pan caliente olía a canela.»",q:"¿Qué sentido usa esta imagen sensorial?",opts:["La vista","El oído","El olfato","El tacto"],a:2},
+        {ctx:"",q:"¿Cuántas sílabas tiene la palabra «mariposa»?",opts:["2","3","4","5"],a:2},
+        {ctx:"",q:"¿Cuál es la división correcta de «castillo»?",opts:["ca-sti-llo","cas-ti-llo","cast-i-llo","cas-til-lo"],a:1}
+      ]
+    }
+  ]},
+  prueba2:{type:"exam",instr:"Prueba corta 2 — Mitad de la unidad",sections:[
+    {
+      title:"Selección múltiple",
+      type:"mc",
+      qs:[
+        {ctx:"«El sol pintó el cielo de naranja.»",q:"Este verso tiene significado:",opts:["Literal","Figurado","Los dos","Ninguno"],a:1},
+        {ctx:"«Londres es la capital de Inglaterra.»",q:"Esta oración tiene significado:",opts:["Literal","Figurado","Personificación","Metáfora"],a:0},
+        {ctx:"",q:"¿Qué oración tiene personificación?",opts:["El árbol es alto.","El viento cantaba entre las hojas.","Compré pan en la panadería.","El río es largo."],a:1},
+        {ctx:"",q:"¿Qué oración es un símil?",opts:["Tus ojos son estrellas.","Corre rápido como el viento.","La luna llora.","El coquí canta de noche."],a:1},
+        {ctx:"",q:"¿Qué oración es una metáfora?",opts:["El niño es fuerte como un toro.","El coquí es el reloj de la noche.","El perro ladra.","Hace frío como el hielo."],a:1},
+        {ctx:"«El agua sale por el ___ de la casa.»",q:"¿Qué palabra completa la oración?",opts:["tuvo","tubo","tubó","tuvó"],a:1},
+        {ctx:"«Llovió toda la noche. Por eso, el patio amaneció mojado.»",q:"¿Cuál es la causa?",opts:["El patio amaneció mojado","Llovió toda la noche","Era de noche","El patio es grande"],a:1},
+        {ctx:"«Como no estudió, sacó una nota baja.»",q:"¿Cuál es el efecto?",opts:["No estudió","Sacó una nota baja","Estudió mucho","Fue a la escuela"],a:1},
+        {ctx:"«Los niños bailan bomba en la plaza.»",q:"¿Cuál es el verbo?",opts:["niños","bailan","bomba","plaza"],a:1},
+        {ctx:"«Mañana visitaré el Viejo San Juan.»",q:"¿En qué tiempo está el verbo «visitaré»?",opts:["Pasado","Presente","Futuro","Ninguno"],a:2},
+        {ctx:"«La tortuga camina lentamente.»",q:"¿Qué palabra es el adverbio?",opts:["tortuga","camina","lentamente","la"],a:2},
+        {ctx:"«Ayer jugamos en el parque.»",q:"¿Qué dice el adverbio «ayer»?",opts:["Cómo","Dónde","Cuándo","Cuánto"],a:2}
+      ]
+    }
+  ]},
+  prueba3:{type:"exam",instr:"Prueba corta 3 — Acentuación",sections:[
+    {
+      title:"Selección múltiple",
+      type:"mc",
+      qs:[
+        {ctx:"",q:"¿Qué palabra tiene diptongo?",opts:["poeta","cielo","país","león"],a:1},
+        {ctx:"",q:"¿Qué palabra tiene hiato?",opts:["cuento","aire","poema","nieve"],a:2},
+        {ctx:"",q:"¿Qué palabra tiene triptongo?",opts:["buey","bueno","baile","cuidado"],a:0},
+        {ctx:"",q:"¿Cuál es la sílaba tónica de «ventana»?",opts:["ven","ta","na","Ninguna"],a:1},
+        {ctx:"",q:"¿Qué palabra es aguda?",opts:["árbol","canción","pájaro","mesa"],a:1},
+        {ctx:"",q:"¿Qué palabra es llana?",opts:["café","lápiz","música","reloj"],a:1},
+        {ctx:"",q:"¿Qué palabra es esdrújula?",opts:["camión","fácil","teléfono","papel"],a:2},
+        {ctx:"",q:"¿Cuándo llevan tilde las palabras agudas?",opts:["Siempre","Cuando terminan en n, s o vocal","Cuando terminan en consonante que no es n ni s","Nunca"],a:1},
+        {ctx:"",q:"¿Cuándo llevan tilde las palabras llanas?",opts:["Cuando NO terminan en n, s o vocal","Cuando terminan en vocal","Siempre","Nunca"],a:0},
+        {ctx:"«___ trajo ___ libro.»",q:"¿Qué palabras completan la oración?",opts:["El – el","Él – el","El – él","Él – él"],a:1}
+      ]
+    }
   ]},
   act18:{type:"exam",instr:"Examen Final — Unidad 3.4: Inglaterra",sections:[
     {
@@ -771,7 +835,7 @@ function renderGridByWeek(w){
   container.innerHTML='';
   if(w===0){
     // Mostrar todas agrupadas por semana
-    [1,2,3,4].forEach(function(sem){
+    [1,2,3,4,5,6].forEach(function(sem){
       var semActs=ACTS.filter(function(a){return a.w===sem;});
       if(!semActs.length)return;
       var sec=document.createElement('div');
@@ -1507,7 +1571,7 @@ function finishAct(){
       // Si es examen, bloquear para este estudiante
       if(isExam){
         var lockData={};
-        lockData[ST.id]=true;
+        lockData[curId==='act18'?ST.id:ST.id+'__'+curId]=true;
         db.collection('config').doc('examBlocks').set(lockData,{merge:true}).catch(function(){});
       }
     }
